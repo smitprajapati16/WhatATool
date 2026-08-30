@@ -51,14 +51,14 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
-            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase bg-muted text-foreground border-2 border-foreground px-4 py-2 mb-8 shadow-[2px_2px_0px_#2C2A25]">
+            <p className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase bg-muted text-foreground border-2 border-foreground px-3 sm:px-4 py-2 mb-6 sm:mb-8 shadow-[2px_2px_0px_#2C2A25]">
               <Film size={14} className="text-primary" />
               Classic Quality. Modern AI.
             </p>
           </motion.div>
 
           <motion.h1
-            className="text-6xl sm:text-7xl md:text-[5.5rem] lg:text-[6.5rem] font-bold tracking-tight leading-[1.05] text-balance font-serif text-foreground relative z-10"
+            className="text-4xl sm:text-6xl md:text-[5.5rem] lg:text-[6.5rem] font-bold tracking-tight leading-[1.05] text-balance font-serif text-foreground relative z-10"
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
@@ -76,7 +76,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-10 text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance font-medium font-sans relative z-10"
+            className="mt-6 sm:mt-10 text-base sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance font-medium font-sans relative z-10"
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
