@@ -159,7 +159,7 @@ export function EraserTool() {
                 
                 // Draw mask scaled
                 procCtx.clearRect(0, 0, targetW, targetH);
-                procCtx.drawImage(maskCanvasRef.current, 0, 0, targetW, targetH);
+                procCtx.drawImage(maskCanvasRef.current!, 0, 0, targetW, targetH);
                 const maskData = procCtx.getImageData(0, 0, targetW, targetH);
                 
                 // Perform classical JS smudging (Iterative Diffusion)

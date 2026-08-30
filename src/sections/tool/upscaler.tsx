@@ -20,7 +20,7 @@ export function UpscalerTool() {
 
     useEffect(() => {
         // Initialize pica instantly
-        picaRef.current = new Pica({ features: ['js', 'wasm', 'cib'] });
+        picaRef.current = Pica({ features: ['js', 'wasm', 'cib'] });
     }, []);
 
     const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
