@@ -1,0 +1,95 @@
+"use client";
+
+import { Menu, Wand2 } from "lucide-react";
+import { Button } from "../ui/button";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+
+export function Navbar() {
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["home", "tools", "testimonials"];
+      let current = "home";
+
+      for (const section of sections) {
+        // If it's home, the id is just the top of the page, but let's check for how-it-works
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 150) {
+            current = section;
+          }
+        }
+      }
+      
+      // Since Home doesn't have an ID, if we aren't past how-it-works, we are home
+      if (window.scrollY < 300) {
+        current = "home";
+      }
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b-2 border-border shadow-sm premium-transition">
+      <div className="container-custom h-20 flex items-center justify-between">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-2xl font-bold tracking-tight font-serif text-foreground hover:text-primary premium-transition"
+        >
+          <Wand2 size={28} className="text-primary" />
+          WhatATool
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-10 text-sm font-bold uppercase tracking-wider font-sans">
+          <Link 
+            href="/" 
+            className={`premium-transition border-b-2 py-1 ${activeSection === "home" ? "text-primary border-primary" : "border-transparent hover:text-primary hover:border-primary/50"}`}
+          >
+            Home
+          </Link>
+          <div className="relative group">
+            <Link 
+              href="/#tools" 
+              className={`premium-transition border-b-2 py-1 inline-block ${activeSection === "tools" ? "text-primary border-primary" : "border-transparent hover:text-primary hover:border-primary/50"}`}
+            >
+              Tools
+            </Link>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="bg-background border-2 border-foreground shadow-[4px_4px_0px_#2C2A25] p-2 flex flex-col min-w-[200px]">
+                <Link href="/tools/remove-bg" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">Background Remover</Link>
+                <Link href="/tools/studio" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Studio</Link>
+                <Link href="/tools/press" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Press</Link>
+                <Link href="/tools/framer" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Framer</Link>
+                <Link href="/tools/watermarker" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Watermarker</Link>
+                <Link href="/tools/eraser" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Eraser</Link>
+                <Link href="/tools/upscaler" className="px-4 py-2 hover:bg-muted hover:text-primary font-bold text-xs premium-transition">The Upscaler</Link>
+              </div>
+            </div>
+          </div>
+          <Link 
+            href="/#testimonials" 
+            className={`premium-transition border-b-2 py-1 ${activeSection === "testimonials" ? "text-primary border-primary" : "border-transparent hover:text-primary hover:border-primary/50"}`}
+          >
+            Testimonials
+          </Link>
+        </nav>
+
+        {/* Auth buttons removed per user request */}
+
+        <button
+          aria-label="Open Menu"
+          className="md:hidden p-2 rounded-none border-2 border-transparent hover:border-foreground hover:bg-muted premium-transition"
+        >
+          <Menu size={24} className="text-foreground" />
+        </button>
+      </div>
+    </header>
+  );
+}
