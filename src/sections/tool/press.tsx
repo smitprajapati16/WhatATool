@@ -143,7 +143,7 @@ export default function Press() {
                                     <div className="relative w-full aspect-square md:aspect-video flex flex-col items-center justify-center p-8 bg-muted/30">
                                         <img src={image} className="max-w-full max-h-[300px] object-contain shadow-md border-2 border-foreground bg-background" alt="Preview" />
 
-                                        <div className="mt-8 flex gap-8 w-full justify-center">
+                                        <div className="mt-8 flex flex-col md:flex-row gap-4 md:gap-8 w-full justify-center">
                                             <div className="text-center p-4 border-2 border-foreground bg-background shadow-[4px_4px_0px_#2C2A25] flex-1">
                                                 <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Original Size</div>
                                                 <div className="text-2xl font-bold font-serif text-red-600">{formatBytes(originalSize)}</div>
@@ -169,7 +169,7 @@ export default function Press() {
                                 <div className="space-y-6">
                                     <div className="space-y-3">
                                         <label className="text-[10px] font-bold uppercase tracking-wider text-foreground">Format</label>
-                                        <div className="flex gap-2">
+                                        <div className="flex flex-col sm:flex-row gap-2">
                                             <Button
                                                 variant={outputFormat === 'image/webp' ? 'primary' : 'outline'}
                                                 className="flex-1"

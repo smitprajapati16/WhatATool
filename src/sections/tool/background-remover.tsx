@@ -238,6 +238,7 @@ export default function BackgroundRemover() {
     };
 
     const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+        if (e.cancelable) e.preventDefault();
         const isTouchPan = 'touches' in e && e.touches.length === 2;
         const isMousePan = 'button' in e && (e.button === 1 || e.button === 2);
 
@@ -252,6 +253,7 @@ export default function BackgroundRemover() {
 
     const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
         if (!isDrawing && !isPanningAction) return;
+        if (e.cancelable) e.preventDefault();
 
         const currentClientPos = getClientPos(e);
 
@@ -459,7 +461,7 @@ export default function BackgroundRemover() {
                                             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/checkerboard.png')] opacity-10" />
                                             <img
                                                 src={result}
-                                                alt="Developed result"
+                                                alt="Result"
                                                 className="w-full h-full object-contain relative z-10 p-2 pointer-events-none"
                                             />
                                         </div>
@@ -493,7 +495,7 @@ export default function BackgroundRemover() {
                                             max="100"
                                             value={sliderPosition}
                                             onChange={(e) => setSliderPosition(Number(e.target.value))}
-                                            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+                                            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30 touch-none"
                                             aria-label="Image comparison slider"
                                         />
 
@@ -633,7 +635,7 @@ export default function BackgroundRemover() {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-foreground ml-1">Developed</span>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-foreground ml-1">Result</span>
                                     <div className="aspect-square overflow-hidden border-2 border-foreground bg-[#E3DCD0] flex items-center justify-center relative p-1">
                                         {result ? (
                                             <>

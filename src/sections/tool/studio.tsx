@@ -146,22 +146,22 @@ export default function Studio() {
                                         <p className="text-sm text-muted-foreground max-w-xs mx-auto font-sans">
                                             Use images from the Background Remover for best results.
                                         </p>
-                                        <div className="flex gap-4 mt-8 relative z-10">
-                                            <Button
-                                                variant="outline"
-                                                className="cursor-pointer"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    (window as any)._fileInputStudio?.click();
-                                                }}
-                                            >
-                                                Select File
-                                            </Button>
-                                            <Link href="/tools/remove-bg" onClick={(e) => e.stopPropagation()}>
-                                                <Button variant="ghost" className="cursor-pointer text-muted-foreground underline">
-                                                    Need to remove BG first?
+                                        <div className="flex flex-col sm:flex-row gap-4 mt-8 relative z-10 w-full px-4 sm:px-0">
+                                                <Button
+                                                    variant="outline"
+                                                    className="cursor-pointer w-full"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        (window as any)._fileInputStudio?.click();
+                                                    }}
+                                                >
+                                                    Select File
                                                 </Button>
-                                            </Link>
+                                                <Link href="/tools/remove-bg" onClick={(e) => e.stopPropagation()} className="w-full">
+                                                    <Button variant="ghost" className="cursor-pointer text-muted-foreground underline w-full">
+                                                        Need to remove BG first?
+                                                    </Button>
+                                                </Link>
                                         </div>
                                     </div>
                                 ) : (
