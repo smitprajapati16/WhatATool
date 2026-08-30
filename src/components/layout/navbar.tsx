@@ -98,14 +98,18 @@ export function Navbar() {
         <div className="md:hidden border-t-2 border-foreground bg-background absolute top-full left-0 right-0 p-4 shadow-[0_4px_0px_#2C2A25]">
           <nav className="flex flex-col gap-4 text-sm font-bold uppercase tracking-wider font-sans">
             <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Home</Link>
-            <Link href="/#tools" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Tools</Link>
-            <Link href="/tools/remove-bg" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">Background Remover</Link>
-            <Link href="/tools/studio" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Studio</Link>
-            <Link href="/tools/press" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Press</Link>
-            <Link href="/tools/framer" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Framer</Link>
-            <Link href="/tools/watermarker" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Watermarker</Link>
-            <Link href="/tools/eraser" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Eraser</Link>
-            <Link href="/tools/upscaler" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Upscaler</Link>
+            <Link href="/#tools" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Tools Overview</Link>
+            
+            <div className="grid grid-cols-2 gap-2 mt-2 mb-2">
+              <Link href="/tools/remove-bg" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary text-primary text-[10px] text-center leading-tight">Bg Remover</Link>
+              <Link href="/tools/studio" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Studio</Link>
+              <Link href="/tools/press" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Press</Link>
+              <Link href="/tools/framer" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Framer</Link>
+              <Link href="/tools/watermarker" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Watermarker</Link>
+              <Link href="/tools/eraser" onClick={() => setIsMobileMenuOpen(false)} className="bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Eraser</Link>
+              <Link href="/tools/upscaler" onClick={() => setIsMobileMenuOpen(false)} className="col-span-2 bg-muted p-2 rounded-md border-2 border-transparent hover:border-primary hover:text-primary text-[10px] text-center leading-tight">Upscaler</Link>
+            </div>
+
             <Link href="/#testimonials" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Testimonials</Link>
           </nav>
         </div>
