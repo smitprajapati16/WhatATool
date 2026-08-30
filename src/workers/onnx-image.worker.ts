@@ -1,3 +1,4 @@
+// @ts-expect-error - onnxruntime-web types do not respect package.json exports correctly in strict TS
 import * as ort from 'onnxruntime-web';
 
 // Set up ONNX runtime flags for WebGPU
