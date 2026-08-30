@@ -1,12 +1,13 @@
 "use client";
 
-import { Menu, Wand2 } from "lucide-react";
+import { Menu, Wand2, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,11 +86,30 @@ export function Navbar() {
 
         <button
           aria-label="Open Menu"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden p-2 rounded-none border-2 border-transparent hover:border-foreground hover:bg-muted premium-transition"
         >
-          <Menu size={24} className="text-foreground" />
+          {isMobileMenuOpen ? <X size={24} className="text-foreground" /> : <Menu size={24} className="text-foreground" />}
         </button>
       </div>
+      
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden border-t-2 border-foreground bg-background absolute top-full left-0 right-0 p-4 shadow-[0_4px_0px_#2C2A25]">
+          <nav className="flex flex-col gap-4 text-sm font-bold uppercase tracking-wider font-sans">
+            <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Home</Link>
+            <Link href="/#tools" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Tools</Link>
+            <Link href="/tools/remove-bg" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">Background Remover</Link>
+            <Link href="/tools/studio" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Studio</Link>
+            <Link href="/tools/press" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Press</Link>
+            <Link href="/tools/framer" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Framer</Link>
+            <Link href="/tools/watermarker" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Watermarker</Link>
+            <Link href="/tools/eraser" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Eraser</Link>
+            <Link href="/tools/upscaler" onClick={() => setIsMobileMenuOpen(false)} className="pl-4 hover:text-primary premium-transition text-xs">The Upscaler</Link>
+            <Link href="/#testimonials" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary premium-transition">Testimonials</Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
