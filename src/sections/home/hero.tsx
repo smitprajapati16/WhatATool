@@ -17,7 +17,7 @@ export function Hero() {
   const rotateParallax = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   return (
-    <section ref={containerRef} className="relative pt-32 pb-20 overflow-hidden film-grain min-h-[90vh] flex items-center bg-background">
+    <section ref={containerRef} className="relative pt-24 md:pt-32 pb-10 md:pb-20 overflow-hidden film-grain min-h-[70vh] md:min-h-[90vh] flex items-center bg-background">
       {/* Video Background / Decoration */}
       <motion.div style={{ y: yParallax }} className="absolute top-0 left-0 w-full h-[120%] -z-10 overflow-hidden opacity-30 mix-blend-multiply">
         <video 
@@ -91,10 +91,10 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
             whileHover={{ scale: 1.05 }}
           >
-            <Link href="/tools/remove-bg">
-              <Button size="lg" className="gap-3 px-10 cursor-pointer text-lg group">
-                <Focus size={20} className="group-hover:-translate-y-1 transition-transform" />
-                Open Background Remover
+            <Link href="/tools/remove-bg" className="w-full sm:w-auto">
+              <Button size="lg" className="gap-2 px-6 sm:px-10 cursor-pointer text-base sm:text-lg group w-full whitespace-normal h-auto py-3">
+                <Focus size={20} className="group-hover:-translate-y-1 transition-transform shrink-0" />
+                <span>Open Background Remover</span>
               </Button>
             </Link>
           </motion.div>
