@@ -1,5 +1,4 @@
-<div align="center">
-  <img src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me A Coffee" height="36" />
+<div align="center"> 
   <h1>✨ WhatATool - AI Photo Editing Suite</h1>
   <p><strong>A sleek, high-performance web application designed to process, upscale, and edit images with surgical precision—powered 100% by local, client-side AI.</strong></p>
   
